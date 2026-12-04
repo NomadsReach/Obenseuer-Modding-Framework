@@ -558,7 +558,18 @@ namespace ObenseuerCore
                 GameSave.Global.SetValue(null, oldGlobal);
                 GameSave.Level.SetValue(null, oldLevel);
             }
-            return loaded && entries.Count == 0;
+            return loaded && AllConsumed(entries);
+        }
+
+        // 0.5.08 removes a taken entry from the load list; 0.5.19 sets its slot to null instead
+        // (SaveController.ReplaceWithSavedata). Both mean the game took the entry.
+        private static bool AllConsumed(IList entries)
+        {
+            for (int i = 0; i < entries.Count; i++)
+            {
+                if (entries[i] != null) return false;
+            }
+            return true;
         }
 
         private static void Restore(SavableScript savable, string guid, string snapshot)
