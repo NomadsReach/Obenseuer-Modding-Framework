@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Save data
+
+Docs: `docs/api/savedata-game.md`
+
+- **Fixed:** on game 0.5.19, `SaveData.Apply` returned `false` for every entry and rolled the object back, logging `save data restore for … did not load`. The game now sets a taken entry's slot in the load list to `null` instead of removing it (`SaveController.ReplaceWithSavedata`), and the framework only counted an empty list as taken. A list whose slots are all `null` now counts as taken too, so 0.5.08 behaves as before. In Obenseuer Co-op this stopped guests from opening containers and syncing stations, liquids and switches.
+
 ## 0.12.1-beta (2026-10-22)
 
 ### WebUi
